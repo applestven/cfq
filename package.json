@@ -1,0 +1,51 @@
+{
+  "name": "@oimgo/cfq",
+  "version": "1.0.10",
+  "description": "需求澄清与规则沉淀 CLI：生成确认页、收集产品回答、沉淀项目规则",
+  "type": "module",
+  "bin": {
+    "cfq": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "web/dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run build:cli && npm run build:web",
+    "build:cli": "tsc -p tsconfig.json",
+    "build:web": "vite build --config web/vite.config.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "prepack": "npm run build",
+    "pack:check": "npm pack --dry-run",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "cli",
+    "requirements",
+    "cursor",
+    "cfq",
+    "npx"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
